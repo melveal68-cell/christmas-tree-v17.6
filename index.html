@@ -180,10 +180,173 @@
             #webcam-wrapper { width: 78px; height: 58px; }
             #title-container { top: 4%; }
         }
+
+        /* ================= 5. 专属照片放大视角 & 云同步 UI ================= */
+        #photo-focus-bar {
+            position: fixed;
+            left: 50%;
+            bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+            transform: translateX(-50%);
+            z-index: 75;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(14, 14, 20, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72), 0 0 20px rgba(212, 175, 55, 0.16);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            pointer-events: auto;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #photo-focus-bar.hidden { display: none !important; }
+        .focus-ctrl-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #fceea7;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .focus-ctrl-btn:hover { background: rgba(212, 175, 55, 0.22); border-color: #fff1c1; color: #fff; }
+        .focus-ctrl-btn:active { transform: scale(0.95); }
+        .focus-ctrl-btn.close-btn { border-color: rgba(255, 130, 130, 0.45); color: #ffcccc; }
+        #focus-counter {
+            color: rgba(252, 238, 167, 0.88);
+            font-size: 12px;
+            min-width: 48px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+            #photo-focus-bar {
+                bottom: calc(74px + env(safe-area-inset-bottom));
+                padding: 7px 10px;
+                gap: 6px;
+                max-width: 94vw;
+            }
+            .focus-ctrl-btn { padding: 8px 11px; font-size: 12px; }
+        }
+
+        #sync-toast {
+            position: fixed;
+            top: max(16px, calc(env(safe-area-inset-top) + 10px));
+            left: 50%;
+            transform: translateX(-50%) translateY(-12px);
+            z-index: 95;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(16, 16, 22, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #fceea7;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            max-width: 88vw;
+            text-align: center;
+        }
+        #sync-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        #sync-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            pointer-events: auto;
+        }
+        #sync-modal.hidden { display: none !important; }
+        .sync-card {
+            width: min(430px, 94vw);
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(18, 18, 24, 0.96);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+            color: #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sync-card h3 {
+            margin: 0;
+            color: #fceea7;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 10px;
+        }
+        .sync-desc {
+            font-size: 12px;
+            line-height: 1.65;
+            color: #c5c5cc;
+        }
+        .sync-repo-pill {
+            font-size: 11px;
+            color: #f1d78a;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 8px;
+            padding: 8px 10px;
+            word-break: break-all;
+        }
+        .sync-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+        .sync-input:focus { border-color: #fceea7; }
+        .sync-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .sync-actions .elegant-btn { min-height: 36px; font-size: 12px; }
+        .sync-status-line {
+            font-size: 12px;
+            color: #b8e8c0;
+            text-align: center;
+            min-height: 18px;
+        }
+        .manager-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .manager-sub {
+            color: rgba(241, 215, 138, 0.8);
+            font-size: 12px;
+            margin-top: 6px;
+            text-align: center;
+        }
     </style><script type="importmap">
         { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm" } }
     </script></head><body><div id="loader"><div class="spinner"></div><div class="loader-text">SYSTEM INITIALIZING</div></div><div id="canvas-container"></div><div id="title-container"><h1 id="display-line1" class="title-line">Merry</h1><h1 id="display-line2" class="title-line">Christmas</h1></div><div id="ui-layer"><div id="top-right-controls"><button class="elegant-btn glass-panel" id="fs-btn" onclick="toggleFullScreen()" style="padding: 6px 12px;">⛶ 全屏显示</button><button class="elegant-btn glass-panel" id="toggle-ui-btn" onclick="toggleUI()" style="padding: 6px 12px;">👁 隐藏界面</button></div><div id="left-sidebar"><div class="top-left-panel glass-panel"><div class="ui-title-main">场景定制</div> 
-                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted style="display:none"></video><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 20px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 20px;">关闭</button></div></div><div id="mobile-bar">
+                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button><button class="elegant-btn" id="cloud-sync-btn" onclick="openSyncModal()" style="grid-column: span 2;">☁ 云端相册同步</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted style="display:none"></video><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理（点击照片放大查看）</div><div id="manager-sync-info" class="manager-sub">☁ 已连接共享相册库</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn glass-panel" onclick="syncFromCloud(true)" style="padding: 8px 16px;">↻ 刷新云端相册</button><button class="elegant-btn glass-panel" onclick="openSyncModal()" style="padding: 8px 16px;">☁ 同步设置</button><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 16px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 16px;">关闭</button></div></div><div id="photo-focus-bar" class="hidden"><button class="focus-ctrl-btn" onclick="stepFocusPhoto(-1)">◀ 上一张</button><span id="focus-counter">1 / 1</span><button class="focus-ctrl-btn" onclick="stepFocusPhoto(1)">下一张 ▶</button><button class="focus-ctrl-btn close-btn" onclick="exitFocusMode()">✕ 返回</button></div><div id="sync-toast"></div><div id="sync-modal" class="hidden"><div class="sync-card"><h3>☁ 云端相册同步设置</h3><div class="sync-repo-pill">默认同步仓库：<b>melveal68-cell/christmas-tree-v17.6</b>（main / album.json）</div><div class="sync-desc">所有设备打开网页都会自动拉取云端相册。<br>若要在当前设备<b>上传 / 删除</b>照片并自动同步到所有设备，只需在此填入一次你的 GitHub Token（仅保存在本机浏览器，之后每次上传都自动同步，无需再填）。</div><input type="password" id="sync-token-input" class="sync-input" placeholder="粘贴 GitHub Fine-grained Token (github_pat_... 或 ghp_...)" autocomplete="off"><div id="sync-modal-status" class="sync-status-line"></div><div class="sync-actions"><button class="elegant-btn" onclick="saveSyncToken()">💾 保存并立即同步</button><button class="elegant-btn" onclick="copyMagicSyncLink()">🔗 复制手机免填链接</button><button class="elegant-btn btn-red" onclick="clearSyncToken()">清除本机密钥</button><button class="elegant-btn" onclick="closeSyncModal()">关闭</button></div></div></div><div id="mobile-bar">
             <button class="mbtn" id="mb-tree"><b>🎄</b><span>聚合</span></button>
             <button class="mbtn" id="mb-scatter"><b>✨</b><span>散开</span></button>
             <button class="mbtn" id="mb-grab"><b>🖼</b><span>抓图</span></button>
@@ -196,9 +359,304 @@
         import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; 
         import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
 
-        // Clean Database Name
-const DB_NAME = "GrandTreeDB_v17_Clean"; 
+        // Clean Database Name & Default Cloud Album Config
+        const DB_NAME = "GrandTreeDB_v17_Clean";
         const EXPORTED_DATA = null;
+        const CLOUD_CONFIG = {
+            owner: 'melveal68-cell',
+            repo: 'christmas-tree-v17.6',
+            branch: 'main',
+            path: 'album.json',
+            tokenKey: 'gt_v17_github_sync_token'
+        };
+        let cloudSyncQueue = Promise.resolve();
+        let cloudAlbumSha = null;
+        let toastTimer = null;
+
+        function showSyncToast(msg, duration = 2600) {
+            const el = document.getElementById('sync-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+        }
+
+        function getSyncToken() {
+            try { return (localStorage.getItem(CLOUD_CONFIG.tokenKey) || '').trim(); } catch (_) { return ''; }
+        }
+
+        function updateSyncButtonUI() {
+            const btn = document.getElementById('cloud-sync-btn');
+            const info = document.getElementById('manager-sync-info');
+            const hasToken = !!getSyncToken();
+            if (btn) btn.textContent = hasToken ? '☁ 云同步已就绪（自动上传）' : '☁ 配置云同步（填一次永久免填）';
+            if (info) info.textContent = hasToken ? '☁ 已绑定你的 GitHub 仓库：上传/删除自动跨设备同步' : '☁ 已连接共享相册（只读）；点击「同步设置」填一次密钥即可上传同步';
+        }
+
+        // 支持从专属链接 #sync=<token> 自动静默绑定并清除地址栏哈希
+        function absorbMagicSyncHash() {
+            try {
+                const hash = window.location.hash || '';
+                const m = hash.match(/[#&]sync=([^&]+)/);
+                if (m && m[1]) {
+                    const token = decodeURIComponent(m[1]).trim();
+                    if (token) {
+                        localStorage.setItem(CLOUD_CONFIG.tokenKey, token);
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                        showSyncToast('☁ 已自动完成云同步绑定，以后上传自动同步！', 3600);
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(bin);
+        }
+
+        function base64ToUtf8(b64) {
+            const bin = atob(b64.replace(/\s+/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        function compressImageDataURL(dataUrl, maxDim = 1024, quality = 0.82) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const ow = img.naturalWidth || img.width || 1;
+                        const oh = img.naturalHeight || img.height || 1;
+                        const k = Math.min(1, maxDim / Math.max(ow, oh));
+                        const w = Math.max(2, Math.round(ow * k));
+                        const h = Math.max(2, Math.round(oh * k));
+                        const cv = document.createElement('canvas');
+                        cv.width = w; cv.height = h;
+                        const cx = cv.getContext('2d');
+                        cx.fillStyle = '#000';
+                        cx.fillRect(0, 0, w, h);
+                        cx.drawImage(img, 0, 0, w, h);
+                        resolve(cv.toDataURL('image/jpeg', quality));
+                    } catch (_) {
+                        resolve(dataUrl);
+                    }
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        async function fetchCloudAlbum() {
+            const apiUrl = `https://api.github.com/repos/${CLOUD_CONFIG.owner}/${CLOUD_CONFIG.repo}/contents/${CLOUD_CONFIG.path}?ref=${CLOUD_CONFIG.branch}&t=${Date.now()}`;
+            const headers = { 'Accept': 'application/vnd.github+json' };
+            const token = getSyncToken();
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+
+            try {
+                const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+                if (res.ok) {
+                    const meta = await res.json();
+                    cloudAlbumSha = meta.sha || null;
+                    if (meta.content) {
+                        const parsed = JSON.parse(base64ToUtf8(meta.content));
+                        if (parsed && Array.isArray(parsed.photos)) return parsed;
+                    } else if (meta.download_url) {
+                        const rawRes = await fetch(meta.download_url + `?t=${Date.now()}`, { cache: 'no-store' });
+                        if (rawRes.ok) {
+                            const parsed = await rawRes.json();
+                            if (parsed && Array.isArray(parsed.photos)) return parsed;
+                        }
+                    }
+                }
+            } catch (e) { console.warn('GitHub API fetch album fallback:', e); }
+
+            try {
+                const rawUrl = `https://raw.githubusercontent.com/${CLOUD_CONFIG.owner}/${CLOUD_CONFIG.repo}/${CLOUD_CONFIG.branch}/${CLOUD_CONFIG.path}?t=${Date.now()}`;
+                const res = await fetch(rawUrl, { cache: 'no-store' });
+                if (res.ok) {
+                    const parsed = await res.json();
+                    if (parsed && Array.isArray(parsed.photos)) return parsed;
+                }
+            } catch (e) { console.warn('Raw fetch album fallback:', e); }
+
+            try {
+                const res = await fetch(`./${CLOUD_CONFIG.path}?t=${Date.now()}`, { cache: 'no-store' });
+                if (res.ok) {
+                    const parsed = await res.json();
+                    if (parsed && Array.isArray(parsed.photos)) return parsed;
+                }
+            } catch (_) {}
+
+            return null;
+        }
+
+        function replaceAllDBPhotos(photos) {
+            if (!db) return Promise.resolve();
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction('photos', 'readwrite');
+                    const store = tx.objectStore('photos');
+                    store.clear();
+                    photos.forEach(p => store.put({ id: p.id, data: p.data }));
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (_) { resolve(); }
+            });
+        }
+
+        function rebuildScenePhotos(photos) {
+            photoMeshGroup.clear();
+            particleSystem = particleSystem.filter(p => p.type !== 'PHOTO');
+            if (photos && photos.length > 0) {
+                photos.forEach(p => createPhotoTexture(p.data, p.id));
+            } else {
+                createDefaultPhotos();
+            }
+        }
+
+        window.syncFromCloud = async (manual = false) => {
+            if (manual) showSyncToast('🔄 正在刷新云端相册...');
+            const album = await fetchCloudAlbum();
+            if (!album) {
+                if (manual) showSyncToast('⚠ 暂时无法连接云端相册，当前显示本机缓存');
+                return false;
+            }
+            if (album.photos.length > 0) {
+                await replaceAllDBPhotos(album.photos);
+                rebuildScenePhotos(album.photos);
+                if (manual) {
+                    showSyncToast(`☁ 已同步云端相册（共 ${album.photos.length} 张照片）`);
+                    if (!document.getElementById('delete-manager').classList.contains('hidden')) {
+                        window.openDeleteManager();
+                    }
+                }
+            } else if (manual) {
+                showSyncToast('☁ 云端相册目前为空，上传照片即可开始同步');
+            }
+            return true;
+        };
+
+        function queueCloudPush(reason = '同步照片') {
+            const token = getSyncToken();
+            if (!token) {
+                showSyncToast('已存本机；点「☁ 配置云同步」填一次密钥即可跨设备同步', 3400);
+                return;
+            }
+            cloudSyncQueue = cloudSyncQueue.then(async () => {
+                showSyncToast(`☁ 正在${reason}到云端...`, 5000);
+                const photos = await loadPhotosFromDB();
+                const payload = JSON.stringify({
+                    version: 1,
+                    updatedAt: Date.now(),
+                    photos: photos.map(p => ({ id: p.id, data: p.data }))
+                });
+                const apiUrl = `https://api.github.com/repos/${CLOUD_CONFIG.owner}/${CLOUD_CONFIG.repo}/contents/${CLOUD_CONFIG.path}`;
+                const headers = {
+                    'Accept': 'application/vnd.github+json',
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                };
+                // 先获取最新 sha，避免多设备并发写入冲突
+                let latestSha = cloudAlbumSha;
+                try {
+                    const getRes = await fetch(`${apiUrl}?ref=${CLOUD_CONFIG.branch}&t=${Date.now()}`, { headers, cache: 'no-store' });
+                    if (getRes.ok) {
+                        const meta = await getRes.json();
+                        latestSha = meta.sha;
+                    } else if (getRes.status === 404) {
+                        latestSha = null;
+                    }
+                } catch (_) {}
+
+                const body = {
+                    message: `Update shared album (${photos.length} photos)`,
+                    content: utf8ToBase64(payload),
+                    branch: CLOUD_CONFIG.branch
+                };
+                if (latestSha) body.sha = latestSha;
+
+                const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+                if (putRes.ok) {
+                    const result = await putRes.json();
+                    cloudAlbumSha = result?.content?.sha || latestSha;
+                    showSyncToast(`✅ 云端相册已同步（共 ${photos.length} 张），其他设备立即可见！`, 3000);
+                } else {
+                    const errTxt = await putRes.text().catch(() => '');
+                    console.warn('Cloud sync failed:', putRes.status, errTxt);
+                    if (putRes.status === 401 || putRes.status === 403) {
+                        showSyncToast('❌ 密钥无效或权限不足，请检查「☁ 同步设置」', 4000);
+                    } else {
+                        showSyncToast(`⚠ 云端同步失败 (${putRes.status})，照片已保留在本机`, 3600);
+                    }
+                }
+            }).catch((err) => {
+                console.warn('Cloud push error:', err);
+                showSyncToast('⚠ 网络异常，照片已保留在本机', 3200);
+            });
+        }
+
+        window.openSyncModal = () => {
+            const modal = document.getElementById('sync-modal');
+            const input = document.getElementById('sync-token-input');
+            const status = document.getElementById('sync-modal-status');
+            if (input) input.value = getSyncToken();
+            if (status) status.textContent = getSyncToken() ? '✅ 本机已保存密钥，上传/删除将自动同步' : '当前为只读模式（可浏览云端相册，填密钥后可上传同步）';
+            if (modal) modal.classList.remove('hidden');
+        };
+        window.closeSyncModal = () => {
+            const modal = document.getElementById('sync-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+        window.saveSyncToken = async () => {
+            const input = document.getElementById('sync-token-input');
+            const status = document.getElementById('sync-modal-status');
+            const token = (input ? input.value : '').trim();
+            if (!token) {
+                if (status) status.textContent = '⚠ 请先粘贴你的 GitHub Token';
+                return;
+            }
+            localStorage.setItem(CLOUD_CONFIG.tokenKey, token);
+            updateSyncButtonUI();
+            if (status) status.textContent = '🔄 密钥已保存，正在验证并同步...';
+            const localPhotos = await loadPhotosFromDB();
+            if (localPhotos.length > 0) {
+                queueCloudPush('同步当前相册');
+            } else {
+                await window.syncFromCloud(true);
+            }
+            if (status) status.textContent = '✅ 已保存！以后本设备上传/删除无需再填';
+        };
+        window.clearSyncToken = () => {
+            localStorage.removeItem(CLOUD_CONFIG.tokenKey);
+            const input = document.getElementById('sync-token-input');
+            const status = document.getElementById('sync-modal-status');
+            if (input) input.value = '';
+            if (status) status.textContent = '已清除本机密钥（仍可正常浏览云端相册）';
+            updateSyncButtonUI();
+        };
+        window.copyMagicSyncLink = async () => {
+            const token = getSyncToken() || (document.getElementById('sync-token-input')?.value || '').trim();
+            const status = document.getElementById('sync-modal-status');
+            if (!token) {
+                if (status) status.textContent = '⚠ 请先填入并保存密钥，再复制免填链接';
+                return;
+            }
+            const url = `${window.location.origin}${window.location.pathname}#sync=${encodeURIComponent(token)}`;
+            try {
+                await navigator.clipboard.writeText(url);
+                if (status) status.textContent = '✅ 已复制专属链接！发到自己手机打开一次即可永久免填';
+                showSyncToast('🔗 已复制手机免填同步链接（请仅发给自己）', 3200);
+            } catch (_) {
+                prompt('请复制下方专属链接发到自己的手机打开（仅限本人使用）：', url);
+            }
+        };
 
         let CONFIG = {
             colors: { bg: 0x000000, champagneGold: 0xffd966, deepGreen: 0x03180a, accentRed: 0x990000 },
@@ -214,7 +672,7 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
 
         let db;
         function initDB() { if(EXPORTED_DATA) return Promise.resolve(null); return new Promise(r=>{const q=indexedDB.open(DB_NAME,1);q.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos',{keyPath:"id"});if(!d.objectStoreNames.contains('music'))d.createObjectStore('music',{keyPath:"id"})};q.onsuccess=e=>{db=e.target.result;r(db)};q.onerror=()=>r(null)});}
-        function savePhotoToDB(b){if(!db)return null;const t=db.transaction('photos',"readwrite");const i=Date.now()+Math.random().toString();t.objectStore('photos').add({id:i,data:b});return i;}
+        function savePhotoToDB(b, customId = null){if(!db)return customId||(Date.now()+Math.random().toString());const t=db.transaction('photos',"readwrite");const i=customId||(Date.now()+Math.random().toString());t.objectStore('photos').put({id:i,data:b});return i;}
         function loadPhotosFromDB(){if(EXPORTED_DATA) return Promise.resolve(EXPORTED_DATA.photos || []); if(!db)return Promise.resolve([]); return new Promise(r=>{db.transaction('photos',"readonly").objectStore('photos').getAll().onsuccess=e=>r(e.target.result)});}
         function deletePhotoFromDB(i){if(db)db.transaction('photos',"readwrite").objectStore('photos').delete(i);}
         function clearPhotosDB(){if(db)db.transaction('photos',"readwrite").objectStore('photos').clear();}
@@ -237,11 +695,18 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
             if(loader) { loader.style.opacity = 0; setTimeout(() => loader.remove(), 500); }
 
             try {
+                absorbMagicSyncHash();
+                updateSyncButtonUI();
                 await initDB();
                 if(!EXPORTED_DATA) loadTextConfig();
-                
+
                 const ps=await loadPhotosFromDB(); 
-                if(ps?.length>0){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); ps.forEach(i=>createPhotoTexture(i.data, i.id)); } 
+                if(ps?.length>0){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); ps.forEach(i=>createPhotoTexture(i.data, i.id)); }
+
+                // 自动拉取云端共享相册（跨设备实时同步）
+                if(!EXPORTED_DATA) {
+                    syncFromCloud(false).catch(console.warn);
+                }
                 
                 const ms=await loadMusicFromDB(); 
                 if(ms){ bgmAudio.src=URL.createObjectURL(ms); if(EXPORTED_DATA) { document.body.addEventListener('click', () => { if(!isMusicPlaying) toggleMusicPlay(); }, { once: true }); } updatePlayBtnUI(false); } 
@@ -271,23 +736,62 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
         function refreshHint() {
             const hint = document.getElementById('gesture-hint');
             if (!hint) return;
-            const modeName = STATE.mode === 'TREE' ? '聚合 (圣诞树)' : (STATE.mode === 'SCATTER' ? '散开 (星云)' : '抓取照片');
-            const tip = (typeof IS_MOBILE !== 'undefined' && IS_MOBILE) ? ' · 拖动旋转 / 双指缩放' : '';
+            const modeName = STATE.mode === 'TREE' ? '聚合 (圣诞树)' : (STATE.mode === 'SCATTER' ? '散开 (星云)' : '专属照片视角');
+            const tip = STATE.mode === 'FOCUS'
+                ? ' · 点击空白处或按 ESC 返回'
+                : ((typeof IS_MOBILE !== 'undefined' && IS_MOBILE) ? ' · 轻点照片放大 / 拖动旋转' : ' · 点击照片放大观看');
             const cam = (typeof camHint === 'function') ? camHint() : '';
             const text = '状态: ' + modeName + tip + cam;
             if (hint.innerText !== text) hint.innerText = text;
         }
 
-        window.setMode = function(mode) {
-            STATE.mode = mode;
-            STATE.focusTarget = null;
-            refreshHint();
+        function updateFocusBarUI() {
+            const bar = document.getElementById('photo-focus-bar');
+            const counter = document.getElementById('focus-counter');
+            if (!bar) return;
+            const photos = particleSystem.filter(p => p.type === 'PHOTO');
+            const isFocused = STATE.mode === 'FOCUS' && STATE.focusTarget;
+            bar.classList.toggle('hidden', !isFocused);
+            if (isFocused && counter) {
+                const idx = photos.findIndex(p => p.mesh === STATE.focusTarget);
+                counter.textContent = idx >= 0 ? `${idx + 1} / ${photos.length}` : `1 / ${Math.max(1, photos.length)}`;
+            }
         }
 
+        window.setMode = function(mode) {
+            STATE.mode = mode;
+            if (mode !== 'FOCUS') STATE.focusTarget = null;
+            refreshHint();
+            updateFocusBarUI();
+        }
+
+        window.focusPhotoByMesh = function(mesh) {
+            if (!mesh) return;
+            STATE.focusType = 99; // 专属正面特写视角
+            STATE.focusTarget = mesh;
+            STATE.mode = 'FOCUS';
+            refreshHint();
+            updateFocusBarUI();
+        };
+
+        window.exitFocusMode = function() {
+            window.setMode('TREE');
+        };
+
+        window.stepFocusPhoto = function(delta) {
+            const photos = particleSystem.filter(p => p.type === 'PHOTO');
+            if (!photos.length) return;
+            let idx = photos.findIndex(p => p.mesh === STATE.focusTarget);
+            if (idx < 0) idx = 0;
+            else idx = (idx + delta + photos.length) % photos.length;
+            window.focusPhotoByMesh(photos[idx].mesh);
+        };
+
         window.triggerPhotoGrab=()=> { 
+            const photos = particleSystem.filter(p=>p.type==='PHOTO');
+            if (!photos.length) { setMode('SCATTER'); return; }
             let cp=null,md=Infinity; 
-            STATE.focusType=Math.floor(Math.random()*4); 
-            particleSystem.filter(p=>p.type==='PHOTO').forEach(p=>{ 
+            photos.forEach(p=>{ 
                 p.mesh.updateMatrixWorld(); 
                 const pos=new THREE.Vector3(); 
                 p.mesh.getWorldPosition(pos); 
@@ -297,13 +801,8 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                     if(d<md){md=d;cp=p.mesh;}
                 } 
             }); 
-            
-            if(cp){
-                setMode('FOCUS'); 
-                STATE.focusTarget=cp; 
-            } else {
-                setMode('SCATTER');
-            }
+            if(!cp) cp = photos[Math.floor(Math.random()*photos.length)].mesh;
+            window.focusPhotoByMesh(cp);
         };
         
         window.startRotate=(d)=> { if(d==='up')manualRotateState.x=-1; if(d==='down')manualRotateState.x=1; if(d==='left')manualRotateState.y=-1; if(d==='right')manualRotateState.y=1; };
@@ -394,11 +893,51 @@ window.addEventListener('keydown', (e) => {
             constructor(m,t,d=false){this.mesh=m;this.type=t;this.isDust=d;this.posTree=new THREE.Vector3();this.posScatter=new THREE.Vector3();this.baseScale=m.scale.x;this.photoId=null;const s=(t==='PHOTO')?0.3:2.0;this.spinSpeed=new THREE.Vector3((Math.random()-0.5)*s,(Math.random()-0.5)*s,(Math.random()-0.5)*s);this.calcPos();}
             calcPos(){const h=CONFIG.particles.treeHeight;let t=Math.pow(Math.random(),0.8);const y=(t*h)-(h/2);let rm=Math.max(0.5,CONFIG.particles.treeRadius*(1.0-t));const a=t*50*Math.PI+Math.random()*Math.PI;const r=rm*(0.8+Math.random()*0.4);this.posTree.set(Math.cos(a)*r,y,Math.sin(a)*r);let rs=this.isDust?(12+Math.random()*20):(8+Math.random()*12);const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);this.posScatter.set(rs*Math.sin(ph)*Math.cos(th),rs*Math.sin(ph)*Math.sin(th),rs*Math.cos(ph));}
             update(dt,mode,ft){
-                let tg=this.posTree; if(mode==='SCATTER')tg=this.posScatter; else if(mode==='FOCUS'){if(this.mesh===ft){let off=new THREE.Vector3(0,1,38);if(STATE.focusType===1)off.set(-4,2,35);else if(STATE.focusType===2)off.set(3,0,32);else if(STATE.focusType===3)off.set(0,-2.5,30);const im=new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();tg=off.applyMatrix4(im);}else tg=this.posScatter;}
-                const ls=(mode==='FOCUS'&&this.mesh===ft)?8.0:4.0; this.mesh.position.lerp(tg,ls*dt);
+                let tg=this.posTree;
+                if(mode==='SCATTER') tg=this.posScatter;
+                else if(mode==='FOCUS'){
+                    if(this.mesh===ft){
+                        const camDir = new THREE.Vector3();
+                        camera.getWorldDirection(camDir);
+                        let dist = STATE.focusType === 99 ? (IS_MOBILE ? 11.5 : 10.2) : 12;
+                        const worldTarget = camera.position.clone().add(camDir.multiplyScalar(dist));
+                        if(STATE.focusType===1) worldTarget.x -= 3;
+                        else if(STATE.focusType===2) worldTarget.x += 2.2;
+                        else if(STATE.focusType===3) worldTarget.y -= 1.8;
+                        const im=new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();
+                        tg=worldTarget.applyMatrix4(im);
+                    } else tg=this.posScatter;
+                }
+                const ls=(mode==='FOCUS'&&this.mesh===ft)?9.0:4.0;
+                this.mesh.position.lerp(tg,ls*dt);
                 if(mode==='SCATTER'){this.mesh.rotation.x+=this.spinSpeed.x*dt;this.mesh.rotation.y+=this.spinSpeed.y*dt;this.mesh.rotation.z+=this.spinSpeed.z*dt;}else if(mode==='TREE'){this.mesh.rotation.x=THREE.MathUtils.lerp(this.mesh.rotation.x,0,dt);this.mesh.rotation.z=THREE.MathUtils.lerp(this.mesh.rotation.z,0,dt);this.mesh.rotation.y+=0.5*dt;}
-                if(mode==='FOCUS'&&this.mesh===ft){this.mesh.lookAt(camera.position);if(STATE.focusType===1)this.mesh.rotateZ(0.38);if(STATE.focusType===2)this.mesh.rotateZ(-0.15);if(STATE.focusType===3)this.mesh.rotateX(-0.4);}
-                let s=this.baseScale;if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;else if(mode==='FOCUS'){if(this.mesh===ft){if(STATE.focusType===2)s=3.5;else if(STATE.focusType===3)s=4.8;else s=3.0;}else s=this.baseScale*0.8;}this.mesh.scale.lerp(new THREE.Vector3(s,s,s),6*dt);
+                if(mode==='FOCUS'&&this.mesh===ft){
+                    this.mesh.lookAt(camera.position);
+                    if(STATE.focusType===1)this.mesh.rotateZ(0.38);
+                    else if(STATE.focusType===2)this.mesh.rotateZ(-0.15);
+                    else if(STATE.focusType===3)this.mesh.rotateX(-0.4);
+                }
+                let s=this.baseScale;
+                if(this.isDust){s=this.baseScale*(0.8+0.4*Math.sin(clock.elapsedTime*4+this.mesh.id));if(mode==='TREE')s=0;}
+                else if(mode==='SCATTER'&&this.type==='PHOTO')s=this.baseScale*2.5;
+                else if(mode==='FOCUS'){
+                    if(this.mesh===ft){
+                        if(STATE.focusType===99){
+                            // 根据当前屏幕与照片宽高比自适应专属特写放大尺寸
+                            const pw = this.mesh.userData.photoW || 1.2;
+                            const ph = this.mesh.userData.photoH || 1.2;
+                            const dist = IS_MOBILE ? 11.5 : 10.2;
+                            const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;
+                            const visW = visH * camera.aspect;
+                            const maxScaleW = (visW * (IS_MOBILE ? 0.78 : 0.62)) / (pw + 0.2);
+                            const maxScaleH = (visH * (IS_MOBILE ? 0.62 : 0.68)) / (ph + 0.2);
+                            s = Math.min(maxScaleW, maxScaleH, 4.6);
+                        } else if(STATE.focusType===2)s=3.5;
+                        else if(STATE.focusType===3)s=4.8;
+                        else s=3.0;
+                    } else s=this.baseScale*0.75;
+                }
+                this.mesh.scale.lerp(new THREE.Vector3(s,s,s),7*dt);
             }
         }
 
@@ -447,7 +986,7 @@ window.addEventListener('keydown', (e) => {
         }
         function addPhotoToScene(t,id,imgObj){
             const aspect=imgObj.width/imgObj.height; let w=1.2,h=1.2; if(aspect>1)h=w/aspect; else w=h*aspect;
-            const fg=new THREE.BoxGeometry(w+0.2,h+0.2,0.05); const fm=new THREE.MeshStandardMaterial({color:0xbfa06a,metalness:0.35,roughness:0.6,envMapIntensity:0.35,toneMapped:true}); const f=new THREE.Mesh(fg,fm); const pg=new THREE.PlaneGeometry(w,h); const pm=new THREE.MeshBasicMaterial({map:t,toneMapped:false}); pm.color.setRGB(0.85,0.85,0.85); const p=new THREE.Mesh(pg,pm); p.position.z=0.04; const g=new THREE.Group(); g.add(f); g.add(p); const s=0.8; g.scale.set(s,s,s); photoMeshGroup.add(g); const pt=new Particle(g,'PHOTO',false); pt.photoId=id; pt.texture=t; particleSystem.push(pt);
+            const fg=new THREE.BoxGeometry(w+0.2,h+0.2,0.05); const fm=new THREE.MeshStandardMaterial({color:0xbfa06a,metalness:0.35,roughness:0.6,envMapIntensity:0.35,toneMapped:true}); const f=new THREE.Mesh(fg,fm); const pg=new THREE.PlaneGeometry(w,h); const pm=new THREE.MeshBasicMaterial({map:t,toneMapped:false}); pm.color.setRGB(0.85,0.85,0.85); const p=new THREE.Mesh(pg,pm); p.position.z=0.04; const g=new THREE.Group(); g.userData={photoId:id,photoW:w,photoH:h}; g.add(f); g.add(p); const s=0.8; g.scale.set(s,s,s); photoMeshGroup.add(g); const pt=new Particle(g,'PHOTO',false); pt.photoId=id; pt.texture=t; particleSystem.push(pt);
         }
         window.applyParticleSettings=()=>{const ph=particleSystem.filter(p=>p.type==='PHOTO');const tr=[];mainGroup.children.forEach(c=>{if(c!==photoMeshGroup)tr.push(c)});tr.forEach(c=>mainGroup.remove(c));particleSystem=[...ph];CONFIG.particles.count=parseInt(document.getElementById('slider-tree').value);CONFIG.particles.dustCount=parseInt(document.getElementById('slider-dust').value);createParticles();createDust();createSnow();};
 
@@ -550,15 +1089,40 @@ window.addEventListener('keydown', (e) => {
 
         window.setupEvents=()=>{
             window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);composer.setSize(window.innerWidth,window.innerHeight)});
-            document.getElementById('file-input').addEventListener('change',e=>{Array.from(e.target.files).forEach(f=>{const r=new FileReader();r.onload=ev=>{const i=new Image();i.src=ev.target.result;i.onload=()=>{const id=savePhotoToDB(ev.target.result);createPhotoTexture(ev.target.result,id)}};r.readAsDataURL(f)})});
+            document.getElementById('file-input').addEventListener('change', async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                // 若当前只有默认占位图，首次上传时移除占位图
+                const def = particleSystem.find(p => p.photoId === 'default');
+                if (def) { photoMeshGroup.remove(def.mesh); particleSystem.splice(particleSystem.indexOf(def), 1); }
+
+                for (const f of files) {
+                    const raw = await new Promise((res) => {
+                        const r = new FileReader();
+                        r.onload = ev => res(ev.target.result);
+                        r.onerror = () => res(null);
+                        r.readAsDataURL(f);
+                    });
+                    if (!raw) continue;
+                    const compressed = await compressImageDataURL(raw, 1024, 0.82);
+                    const id = savePhotoToDB(compressed);
+                    createPhotoTexture(compressed, id);
+                }
+                e.target.value = '';
+                queueCloudPush(`上传 ${files.length} 张照片`);
+            });
             document.getElementById('music-input').addEventListener('change',e=>{const f=e.target.files[0];if(f){saveMusicToDB(f);bgmAudio.src=URL.createObjectURL(f);bgmAudio.play().then(()=>{isMusicPlaying=true;updatePlayBtnUI(true)}).catch(console.error)}});
             
             // 键盘交互
-window.addEventListener('keydown', (e) => {
+            window.addEventListener('keydown', (e) => {
                 if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
                 const code = e.code;
                 const k = e.key.toLowerCase();
                 
+                if (code === 'Escape' && STATE.mode === 'FOCUS') { exitFocusMode(); return; }
+                if (STATE.mode === 'FOCUS' && code === 'ArrowLeft') { stepFocusPhoto(-1); return; }
+                if (STATE.mode === 'FOCUS' && code === 'ArrowRight') { stepFocusPhoto(1); return; }
+
                 if (k === 'h') window.toggleUI();
                 if (code === 'Space') { e.preventDefault(); setMode('TREE'); }
                 if (k === 'z') setMode('SCATTER');
@@ -574,9 +1138,9 @@ window.addEventListener('keydown', (e) => {
                 if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) manualRotateState = { x: 0, y: 0 };
             });
         }
-        window.openDeleteManager=async()=>{document.getElementById('delete-manager').classList.remove('hidden');const g=document.getElementById('photo-grid');g.innerHTML='';const ps=await loadPhotosFromDB();if(!ps||ps.length===0)g.innerHTML='<div style="color:#888;">暂无照片</div>';else ps.forEach(p=>{const d=document.createElement('div');d.className='photo-item';const i=document.createElement('img');i.className='photo-thumb';i.src=p.data;const b=document.createElement('div');b.className='delete-x';b.innerText='X';b.onclick=e=>{e.stopPropagation();confirmDelete(p.id,d)};d.appendChild(i);d.appendChild(b);g.appendChild(d)})}
-        window.confirmDelete=(id,el)=>{deletePhotoFromDB(id);el.remove();const p=particleSystem.find(pa=>pa.photoId===id);if(p){photoMeshGroup.remove(p.mesh);particleSystem.splice(particleSystem.indexOf(p),1)}}
-        window.clearAllPhotos=()=>{if(confirm("确定要清空所有照片吗？")){clearPhotosDB();particleSystem.filter(p=>p.type==='PHOTO').forEach(p=>photoMeshGroup.remove(p.mesh));particleSystem=particleSystem.filter(p=>p.type!=='PHOTO');window.openDeleteManager()}}
+        window.openDeleteManager=async()=>{updateSyncButtonUI();document.getElementById('delete-manager').classList.remove('hidden');const g=document.getElementById('photo-grid');g.innerHTML='';const ps=await loadPhotosFromDB();if(!ps||ps.length===0)g.innerHTML='<div style="color:#888;">暂无照片（上传后可跨设备同步）</div>';else ps.forEach(p=>{const d=document.createElement('div');d.className='photo-item';d.title='点击专属视角放大查看';const i=document.createElement('img');i.className='photo-thumb';i.src=p.data;d.onclick=()=>{const target=particleSystem.find(pa=>pa.photoId===p.id);if(target){closeDeleteManager();window.focusPhotoByMesh(target.mesh);}};const b=document.createElement('div');b.className='delete-x';b.innerText='X';b.onclick=e=>{e.stopPropagation();confirmDelete(p.id,d)};d.appendChild(i);d.appendChild(b);g.appendChild(d)})}
+        window.confirmDelete=(id,el)=>{deletePhotoFromDB(id);el.remove();const p=particleSystem.find(pa=>pa.photoId===id);if(p){if(STATE.focusTarget===p.mesh)exitFocusMode();photoMeshGroup.remove(p.mesh);particleSystem.splice(particleSystem.indexOf(p),1);}queueCloudPush('同步删除照片');}
+        window.clearAllPhotos=()=>{if(confirm("确定要清空所有照片并同步到云端吗？")){clearPhotosDB();exitFocusMode();particleSystem.filter(p=>p.type==='PHOTO').forEach(p=>photoMeshGroup.remove(p.mesh));particleSystem=particleSystem.filter(p=>p.type!=='PHOTO');createDefaultPhotos();window.openDeleteManager();queueCloudPush('同步清空相册');}}
         window.closeDeleteManager=()=>{document.getElementById('delete-manager').classList.add('hidden')}
 
         function animate() {
@@ -648,15 +1212,60 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
 
         (function mobileInput() {
             const surface = document.getElementById('canvas-container');
+            const raycaster = new THREE.Raycaster();
+            const ndc = new THREE.Vector2();
             if (surface) {
                 surface.style.touchAction = 'none';
                 const ptrs = new Map();
                 let pinch = 0;
-                surface.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { surface.setPointerCapture(e.pointerId); } catch (_) {} });
+                let tapStart = null;
+                let moved = false;
+
+                function handlePhotoTap(clientX, clientY) {
+                    if (!camera || !photoMeshGroup) return;
+                    const rect = surface.getBoundingClientRect();
+                    ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+                    ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+                    raycaster.setFromCamera(ndc, camera);
+                    const hits = raycaster.intersectObjects(photoMeshGroup.children, true);
+                    if (hits.length > 0) {
+                        let obj = hits[0].object;
+                        while (obj && obj.parent && obj.parent !== photoMeshGroup) {
+                            obj = obj.parent;
+                        }
+                        if (obj && obj.parent === photoMeshGroup) {
+                            if (STATE.mode === 'FOCUS' && STATE.focusTarget === obj) {
+                                window.stepFocusPhoto(1);
+                            } else {
+                                window.focusPhotoByMesh(obj);
+                            }
+                            return;
+                        }
+                    }
+                    // 在专属放大视角下点击空白区域，退出返回圣诞树
+                    if (STATE.mode === 'FOCUS') {
+                        window.exitFocusMode();
+                    }
+                }
+
+                surface.addEventListener('pointerdown', e => {
+                    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    if (ptrs.size === 1) {
+                        tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+                        moved = false;
+                    } else {
+                        tapStart = null;
+                        moved = true;
+                    }
+                    try { surface.setPointerCapture(e.pointerId); } catch (_) {}
+                });
                 surface.addEventListener('pointermove', e => {
                     const p = ptrs.get(e.pointerId); if (!p) return;
                     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-                    if (ptrs.size === 1) {
+                    if (tapStart && tapStart.id === e.pointerId) {
+                        if (Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 10) moved = true;
+                    }
+                    if (ptrs.size === 1 && STATE.mode !== 'FOCUS') {
                         STATE.rotation.y += dx * 0.006;
                         STATE.rotation.x = Math.max(-1.0, Math.min(1.0, STATE.rotation.x + dy * 0.004));
                         manualRotateState = { x: 0, y: 0 };
@@ -667,7 +1276,15 @@ if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.
                         pinch = d;
                     }
                 }, { passive: true });
-                const release = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; };
+                const release = e => {
+                    const isTap = tapStart && tapStart.id === e.pointerId && !moved && (performance.now() - tapStart.t) < 450 && ptrs.size === 1;
+                    ptrs.delete(e.pointerId);
+                    if (ptrs.size < 2) pinch = 0;
+                    if (isTap && e.type === 'pointerup') {
+                        handlePhotoTap(e.clientX, e.clientY);
+                    }
+                    if (ptrs.size === 0) tapStart = null;
+                };
                 ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => surface.addEventListener(n, release));
             }
 
