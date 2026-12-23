@@ -346,7 +346,7 @@
     </style><script type="importmap">
         { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/", "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm" } }
     </script></head><body><div id="loader"><div class="spinner"></div><div class="loader-text">SYSTEM INITIALIZING</div></div><div id="canvas-container"></div><div id="title-container"><h1 id="display-line1" class="title-line">Merry</h1><h1 id="display-line2" class="title-line">Christmas</h1></div><div id="ui-layer"><div id="top-right-controls"><button class="elegant-btn glass-panel" id="fs-btn" onclick="toggleFullScreen()" style="padding: 6px 12px;">⛶ 全屏显示</button><button class="elegant-btn glass-panel" id="toggle-ui-btn" onclick="toggleUI()" style="padding: 6px 12px;">👁 隐藏界面</button></div><div id="left-sidebar"><div class="top-left-panel glass-panel"><div class="ui-title-main">场景定制</div> 
-                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button><button class="elegant-btn" id="cloud-sync-btn" onclick="openSyncModal()" style="grid-column: span 2;">☁ 云端相册同步</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted style="display:none"></video><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理（点击照片放大查看）</div><div id="manager-sync-info" class="manager-sub">☁ 已连接共享相册库</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn glass-panel" onclick="syncFromCloud(true)" style="padding: 8px 16px;">↻ 刷新云端相册</button><button class="elegant-btn glass-panel" onclick="openSyncModal()" style="padding: 8px 16px;">☁ 同步设置</button><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 16px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 16px;">关闭</button></div></div><div id="photo-focus-bar" class="hidden"><button class="focus-ctrl-btn" onclick="stepFocusPhoto(-1)">◀ 上一张</button><span id="focus-counter">1 / 1</span><button class="focus-ctrl-btn" onclick="stepFocusPhoto(1)">下一张 ▶</button><button class="focus-ctrl-btn close-btn" onclick="exitFocusMode()">✕ 返回</button></div><div id="sync-toast"></div><div id="sync-modal" class="hidden"><div class="sync-card"><h3>☁ 云端相册同步设置</h3><div class="sync-repo-pill">默认同步仓库：<b>melveal68-cell/christmas-tree-v17.6</b>（main / album.json）</div><div class="sync-desc">所有设备打开网页都会自动拉取云端相册。<br>若要在当前设备<b>上传 / 删除</b>照片并自动同步到所有设备，只需在此填入一次你的 GitHub Token（仅保存在本机浏览器，之后每次上传都自动同步，无需再填）。</div><input type="password" id="sync-token-input" class="sync-input" placeholder="粘贴 GitHub Fine-grained Token (github_pat_... 或 ghp_...)" autocomplete="off"><div id="sync-modal-status" class="sync-status-line"></div><div class="sync-actions"><button class="elegant-btn" onclick="saveSyncToken()">💾 保存并立即同步</button><button class="elegant-btn" onclick="copyMagicSyncLink()">🔗 复制手机免填链接</button><button class="elegant-btn btn-red" onclick="clearSyncToken()">清除本机密钥</button><button class="elegant-btn" onclick="closeSyncModal()">关闭</button></div></div></div><div id="mobile-bar">
+                <div class="ui-title-sub">祝福语录</div><div class="control-row"><input type="text" id="input-line1" class="input-glass" placeholder="第一行文字" oninput="updateTextConfig()"><input type="text" id="input-line2" class="input-glass" placeholder="第二行文字" oninput="updateTextConfig()" style="margin-top:2px;"></div><div class="ui-title-sub">字体风格</div><select id="font-select" class="input-glass" onchange="updateTextConfig()"><option value="style1">书法韵味</option><option value="style2">古典衬线</option><option value="style3">优雅手写</option><option value="style4">艺术线条</option><option value="style5">复古重磅</option></select><div class="control-row"><div class="ui-title-sub" style="margin-top:6px;">大小 & 颜色</div><div style="display:flex; gap:8px; align-items:center;"><input type="range" min="50" max="250" value="100" id="slider-fontsize" oninput="updateTextConfig()"><input type="color" id="color-picker" value="#fceea7" oninput="updateTextConfig()" style="width:30px; height:20px; border:none;"></div></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">背景音乐</div><div style="display:flex; gap:8px; margin-bottom:4px;"><button class="elegant-btn" onclick="toggleMusicPlay()" id="play-btn" style="flex:2; font-size:14px;">⏯</button><button class="elegant-btn" onclick="replayMusic()" style="flex:1; font-size:14px;">⟲</button></div><div class="control-row"><span class="control-label" style="text-align:center;">音量调节</span><input type="range" min="0" max="100" value="50" id="slider-volume" oninput="updateVolume(this.value)"></div><div class="ui-title-sub" style="border-top:1px solid rgba(255,255,255,0.05); padding-top:6px; margin-top:6px;">粒子控制</div><div class="particle-scroll-container"><div class="control-row"><span class="control-label">装饰密度 (树)</span><input type="range" min="500" max="3000" value="1500" id="slider-tree"></div><div class="control-row"><span class="control-label">星尘密度 (背景)</span><input type="range" min="500" max="5000" value="2500" id="slider-dust"></div><div class="control-row"><span class="control-label">雪花数量</span><input type="range" min="0" max="3000" step="100" value="1500" id="slider-snow-count" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">雪花大小</span><input type="range" min="0.05" max="0.3" step="0.01" value="0.12" id="slider-snow-size" onchange="updateSnowSettings()"></div><div class="control-row"><span class="control-label">下落速度</span><input type="range" min="1.0" max="8.0" step="0.5" value="3.5" id="slider-snow-speed" oninput="updateSnowSpeed(this.value)"></div></div><button class="elegant-btn" style="width:100%; margin-top:8px;" onclick="applyParticleSettings()">⚡ 重置场景</button></div><div class="top-left-panel glass-panel"><div class="ui-title-main">交互中控</div><div class="ui-title-sub">形态切换</div><div class="interaction-grid"><button class="elegant-btn" style="flex:1;" onclick="setMode('TREE')">聚合 (Space)</button><button class="elegant-btn" style="flex:1;" onclick="setMode('SCATTER')">散开 (Z)</button></div><button class="elegant-btn" style="width:100%;" onclick="triggerPhotoGrab()">抓取照片 (X)</button><div class="control-row" style="margin-top:8px;"><span class="control-label">旋转速度 (散开)</span><input type="range" min="0.1" max="5.0" step="0.1" value="1.4" oninput="updateRotationSpeed(this.value)"></div><div class="direction-pad"><div></div><div class="dir-btn" onmousedown="startRotate('up')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▲</div><div></div><div class="dir-btn" onmousedown="startRotate('left')" onmouseup="stopRotate()" onmouseleave="stopRotate()">◀</div><div class="dir-btn" onclick="resetRotation()" style="font-size:10px;">●</div><div class="dir-btn" onmousedown="startRotate('right')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▶</div><div></div><div class="dir-btn" onmousedown="startRotate('down')" onmouseup="stopRotate()" onmouseleave="stopRotate()">▼</div><div></div></div></div></div><div class="bottom-left-panel glass-panel"><div class="ui-title-main" style="font-size:12px; margin-bottom:5px;">资源管理</div><label class="elegant-btn"> + 上传照片 <input type="file" id="file-input" multiple accept="image/*"> </label><button class="elegant-btn" onclick="openDeleteManager()">▣ 管理照片</button><label class="elegant-btn" id="music-upload-label"> ♫ 背景音乐 <input type="file" id="music-input" accept=".mp3,audio/mpeg"> </label><button class="elegant-btn" id="toggle-cam-btn" onclick="toggleCameraDisplay()">📷 隐藏画面</button><button class="elegant-btn" id="cloud-sync-btn" onclick="openSyncModal()" style="grid-column: span 2;">☁ 云端相册同步</button></div></div><div id="gesture-hint">正在初始化系统...</div><div id="webcam-wrapper"><canvas id="webcam-canvas" width="320" height="240"></canvas><div id="cam-status"></div><div id="cam-msg">摄像头未启动</div><button id="cam-retry" class="cam-retry" title="重试摄像头">重试</button></div><video id="webcam-video" autoplay playsinline muted style="display:none"></video><div id="delete-manager" class="hidden"><div class="manager-title">照片库管理（点击照片放大查看）</div><div id="manager-sync-info" class="manager-sub">☁ 已连接共享相册库</div><div id="photo-grid"></div><div class="manager-actions"><button class="elegant-btn glass-panel" onclick="syncFromCloud(true)" style="padding: 8px 16px;">↻ 刷新云端相册</button><button class="elegant-btn glass-panel" onclick="openSyncModal()" style="padding: 8px 16px;">☁ 同步设置</button><button class="elegant-btn btn-red glass-panel" onclick="clearAllPhotos()" style="padding: 8px 16px;">清空所有</button><button class="elegant-btn glass-panel" onclick="closeDeleteManager()" style="padding: 8px 16px;">关闭</button></div></div><div id="photo-focus-bar" class="hidden"><button class="focus-ctrl-btn" onclick="stepFocusPhoto(-1)">◀ 上一张</button><span id="focus-counter">1 / 1</span><button class="focus-ctrl-btn" onclick="stepFocusPhoto(1)">下一张 ▶</button><button class="focus-ctrl-btn close-btn" onclick="exitFocusMode()">✕ 返回</button></div><div id="sync-toast"></div><div id="sync-modal" class="hidden"><div class="sync-card"><h3>☁ 云端相册同步设置</h3><div class="sync-repo-pill">默认同步仓库：<b>melveal68-cell/christmas-tree-v17.6</b>（main / album.json）</div><div class="sync-desc">所有设备打开网页都会自动拉取云端相册。<br>若要在当前设备<b>上传 / 删除</b>照片并自动同步到所有设备，只需在此填入一次你的 GitHub Token（仅保存在本机浏览器，之后每次上传都自动同步，无需再填）。</div><input type="text" id="sync-token-input" class="sync-input" placeholder="粘贴完整密钥（以 github_pat_ 或 ghp_ 开头）" autocomplete="off" spellcheck="false" onfocus="this.select()"><div id="sync-modal-status" class="sync-status-line"></div><div class="sync-actions"><button class="elegant-btn" onclick="saveSyncToken()">💾 保存并立即同步</button><button class="elegant-btn" onclick="copyMagicSyncLink()">🔗 复制手机免填链接</button><button class="elegant-btn btn-red" onclick="clearSyncToken()">清除本机密钥</button><button class="elegant-btn" onclick="closeSyncModal()">关闭</button></div></div></div><div id="mobile-bar">
             <button class="mbtn" id="mb-tree"><b>🎄</b><span>聚合</span></button>
             <button class="mbtn" id="mb-scatter"><b>✨</b><span>散开</span></button>
             <button class="mbtn" id="mb-grab"><b>🖼</b><span>抓图</span></button>
@@ -561,6 +561,7 @@
                 const headers = {
                     'Accept': 'application/vnd.github+json',
                     'Authorization': `Bearer ${token}`,
+                    'X-GitHub-Api-Version': '2022-11-28',
                     'Content-Type': 'application/json'
                 };
                 // 先获取最新 sha，避免多设备并发写入冲突
@@ -572,6 +573,11 @@
                         latestSha = meta.sha;
                     } else if (getRes.status === 404) {
                         latestSha = null;
+                    } else if (getRes.status === 401 || getRes.status === 403) {
+                        const errJson = await getRes.json().catch(() => ({}));
+                        const detail = errJson.message || `HTTP ${getRes.status}`;
+                        showSyncToast(`❌ 同步失败 (${getRes.status}): ${detail}`, 5500);
+                        return;
                     }
                 } catch (_) {}
 
@@ -586,15 +592,12 @@
                 if (putRes.ok) {
                     const result = await putRes.json();
                     cloudAlbumSha = result?.content?.sha || latestSha;
-                    showSyncToast(`✅ 云端相册已同步（共 ${photos.length} 张），其他设备立即可见！`, 3000);
+                    showSyncToast(`✅ 云端相册已同步（共 ${photos.length} 张），其他设备立即可见！`, 3200);
                 } else {
-                    const errTxt = await putRes.text().catch(() => '');
-                    console.warn('Cloud sync failed:', putRes.status, errTxt);
-                    if (putRes.status === 401 || putRes.status === 403) {
-                        showSyncToast('❌ 密钥无效或权限不足，请检查「☁ 同步设置」', 4000);
-                    } else {
-                        showSyncToast(`⚠ 云端同步失败 (${putRes.status})，照片已保留在本机`, 3600);
-                    }
+                    const errJson = await putRes.json().catch(() => ({}));
+                    const detail = errJson.message || `HTTP ${putRes.status}`;
+                    console.warn('Cloud sync failed:', putRes.status, errJson);
+                    showSyncToast(`❌ 云同步失败 (${putRes.status}): ${detail}`, 5500);
                 }
             }).catch((err) => {
                 console.warn('Cloud push error:', err);
@@ -617,21 +620,50 @@
         window.saveSyncToken = async () => {
             const input = document.getElementById('sync-token-input');
             const status = document.getElementById('sync-modal-status');
-            const token = (input ? input.value : '').trim();
+            const token = (input ? input.value : '').replace(/\s+/g, '');
             if (!token) {
                 if (status) status.textContent = '⚠ 请先粘贴你的 GitHub Token';
                 return;
             }
+            if (!/^(github_pat_|ghp_)/.test(token)) {
+                if (status) status.textContent = `⚠ 格式不对：密钥应以 github_pat_ 或 ghp_ 开头（当前长度 ${token.length}）`;
+                return;
+            }
+            if (input) input.value = token;
+            if (status) status.textContent = '🔄 正在向 GitHub 验证密钥与仓库权限...';
+            try {
+                const checkRes = await fetch(`https://api.github.com/repos/${CLOUD_CONFIG.owner}/${CLOUD_CONFIG.repo}`, {
+                    headers: {
+                        'Accept': 'application/vnd.github+json',
+                        'Authorization': `Bearer ${token}`,
+                        'X-GitHub-Api-Version': '2022-11-28'
+                    },
+                    cache: 'no-store'
+                });
+                const checkJson = await checkRes.json().catch(() => ({}));
+                if (!checkRes.ok) {
+                    if (status) status.textContent = `❌ 验证失败 (${checkRes.status}): ${checkJson.message || '请确认密钥是否最新且未撤销'}`;
+                    return;
+                }
+                if (checkJson.permissions && checkJson.permissions.push === false) {
+                    if (status) status.textContent = '❌ 密钥有效但缺少写入权限：请确认仓库勾选了 christmas-tree-v17.6 且 Contents 为 Read and write';
+                    return;
+                }
+            } catch (err) {
+                if (status) status.textContent = '⚠ 无法连接 GitHub API，请检查网络后重试';
+                return;
+            }
+
             localStorage.setItem(CLOUD_CONFIG.tokenKey, token);
             updateSyncButtonUI();
-            if (status) status.textContent = '🔄 密钥已保存，正在验证并同步...';
             const localPhotos = await loadPhotosFromDB();
             if (localPhotos.length > 0) {
+                if (status) status.textContent = '✅ 验证通过！正在同步本机照片到云端...';
                 queueCloudPush('同步当前相册');
             } else {
                 await window.syncFromCloud(true);
+                if (status) status.textContent = '✅ 验证通过并已保存！以后本设备上传/删除无需再填';
             }
-            if (status) status.textContent = '✅ 已保存！以后本设备上传/删除无需再填';
         };
         window.clearSyncToken = () => {
             localStorage.removeItem(CLOUD_CONFIG.tokenKey);
